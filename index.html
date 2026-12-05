@@ -52,7 +52,7 @@ section{padding:100px 0}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--red2);font-weight:600;font-size:14px;letter-spacing:.06em;margin-bottom:10px}
 h2{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.25;margin-bottom:14px}
 .lead{color:var(--mut);max-width:680px;font-size:18px;margin-bottom:44px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;transition:.3s;position:relative;overflow:hidden}
 .card:hover{transform:translateY(-6px);border-color:rgba(225,29,46,.7);box-shadow:0 20px 44px rgba(225,29,46,.18)}
 .ico{width:54px;height:54px;border-radius:16px;background:var(--red);display:grid;place-items:center;margin-bottom:20px;font-size:26px}
@@ -78,6 +78,19 @@ h2{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.25;margin-bottom
 .proj h3{font-size:28px;font-weight:700;display:flex;gap:12px;align-items:center}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .chip{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:3px 14px;font-size:13px;color:#f0d9dc}
+.pjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.pj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.3s}
+.pj:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 22px 46px rgba(225,29,46,.18)}
+.pj .th{height:170px;display:grid;place-items:center;background:#fff}
+.pj .th img{height:118px;width:118px;object-fit:contain}
+.pj .th.tg{background:linear-gradient(135deg,#229ED9,#1b7fb0);color:#fff;font-size:64px}
+.pj .th.tg .ic{width:64px;height:64px}
+.pj .bd{padding:24px 26px 8px;flex:1}
+.pj h3{font-size:22px;font-weight:700;margin:12px 0 6px}
+.pj p{color:var(--mut);font-size:15.5px}
+.pj .chips{margin-top:0}
+.pj .go{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:16px 26px 22px;font-weight:600;color:var(--red2)}
+.pj:hover .go .arrow{transform:translateX(4px)}[dir=rtl] .pj:hover .go .arrow{transform:scaleX(-1) translateX(4px)}
 /* contact */
 .contact{background:var(--red);position:relative;overflow:hidden;text-align:center}
 .contact:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-30deg,transparent 0 28px,rgba(0,0,0,.055) 28px 30px)}
@@ -119,13 +132,13 @@ footer .brand svg{width:24px;height:22px}
 </defs></svg>
 <nav><div class="wrap">
  <a class="brand" href="#top"><svg class="" viewBox="0 0 217 203" aria-hidden="true"><path d="M60.50 0.25L5.38 105.38L5.88 106.25L31.00 106.25L31.88 107.62L0.00 201.88L132.88 69.38L132.38 68.62L70.12 68.62L69.12 67.38L69.00 55.75L69.88 55.12L145.62 55.12L149.38 55.88L153.12 57.75L156.88 61.12L158.88 64.12L160.50 68.88L160.75 73.50L158.62 80.00L93.88 157.12L208.75 202.25L208.50 201.00L165.00 141.00L165.25 139.75L205.62 94.25L209.50 88.12L213.50 79.00L215.50 71.75L216.62 63.38L216.62 55.88L215.75 48.75L213.88 41.38L211.75 35.75L208.50 29.38L204.75 23.75L197.62 15.88L188.62 9.00L178.25 3.88L167.25 0.88L157.62 0.00Z" fill="#E11D2E"/></svg><span>RECANOR</span></a>
- <div class="links"><a class="l" href="#about" data-i="n_about">About</a><a class="l" href="#services" data-i="n_serv">Services</a><a class="l" href="#process" data-i="n_proc">Process</a><a class="l" href="#work" data-i="n_work">Work</a><a class="l" href="#contact" data-i="n_cont">Contact</a>
+ <div class="links"><a class="l" href="#about" data-i="n_about">About</a><a class="l" href="#services" data-i="n_serv">Services</a><a class="l" href="#work" data-i="n_work">Work</a><a class="l" href="#contact" data-i="n_cont">Contact</a>
  <button class="lang" id="lang"><svg class="ic" aria-hidden="true"><use href="#i-lang"/></svg><span id="ltxt">العربية</span></button></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
  <div>
-  <span class="tag"><i></i><span data-i="hello">Available for new projects</span></span>
+  <span class="tag"><i></i><span data-i="hello">Programmer &amp; designer</span></span>
   <h1>RECANOR</h1>
   <div class="ar">ريكانور</div>
   <div class="role"><span data-i="iam">I build</span> <b id="word">websites</b></div>
@@ -137,11 +150,11 @@ footer .brand svg{width:24px;height:22px}
 <section id="about"><div class="wrap about">
  <div class="rv">
   <div class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span data-i="a_e">ABOUT</span></div>
-  <h2 data-i="a_t">A developer and designer behind clean, fast work.</h2>
-  <p class="lead" style="margin-bottom:0" data-i="a_p">I'm Recanor. I turn ideas into websites, tools and brands that look sharp and work well — in Arabic and English.</p>
+  <h2 data-i="a_t">A programmer and designer behind clean, fast work.</h2>
+  <p class="lead" style="margin-bottom:0" data-i="a_p">I'm a programmer building services, tools and Telegram bots, and a designer of brands. I make things that look sharp and work well, in Arabic and English.</p>
  </div>
  <div class="facts rv">
-  <div class="fact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></div><div><b data-i="f1">Clean code</b><span data-i="f1p">Simple, fast and easy to maintain</span></div></div>
+  <div class="fact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></div><div><b data-i="f1">Services &amp; bots</b><span data-i="f1p">Telegram bots, tools and APIs</span></div></div>
   <div class="fact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></div><div><b data-i="f2">Sharp design</b><span data-i="f2p">Memorable logos and tidy interfaces</span></div></div>
   <div class="fact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-lang"/></svg></div><div><b data-i="f3">Arabic &amp; English</b><span data-i="f3p">Bilingual projects, RTL done right</span></div></div>
  </div>
@@ -152,30 +165,20 @@ footer .brand svg{width:24px;height:22px}
  <h2 data-i="s_t">What I can do for you</h2><p class="lead" data-i="s_p">Everything you need to launch and look good doing it.</p></div>
  <div class="grid3">
   <div class="card rv"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div><h3 data-i="s1">Websites</h3><p data-i="s1p">Fast, responsive sites that explain your product and bring visitors in.</p></div>
+  <div class="card rv"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-telegram"/></svg></div><h3 data-i="s4">Telegram bots</h3><p data-i="s4p">Custom bots that handle requests, orders and services for you around the clock.</p></div>
   <div class="card rv"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></div><h3 data-i="s2">Tools &amp; APIs</h3><p data-i="s2p">Bots, dashboards and API integrations that automate the boring parts.</p></div>
   <div class="card rv"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></div><h3 data-i="s3">Designs</h3><p data-i="s3p">Logos, banners and brand kits with a clear, memorable identity.</p></div>
  </div>
 </div></section>
 
-<section id="process"><div class="wrap">
- <div class="rv"><div class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i="p_e">PROCESS</span></div>
- <h2 data-i="p_t">Simple, from idea to launch</h2><p class="lead" data-i="p_p">A short path with no surprises.</p></div>
- <div class="steps">
-  <div class="step rv"><div class="n">01</div><h3><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-i="p1">Brief</span></h3><p data-i="p1p">You tell me what you need and who it's for.</p></div>
-  <div class="step rv"><div class="n">02</div><h3><svg class="ic" aria-hidden="true"><use href="#i-ruler"/></svg><span data-i="p2">Design</span></h3><p data-i="p2p">I sketch the look and agree it with you.</p></div>
-  <div class="step rv"><div class="n">03</div><h3><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><span data-i="p3">Build</span></h3><p data-i="p3p">I build it clean, fast and responsive.</p></div>
-  <div class="step rv"><div class="n">04</div><h3><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg><span data-i="p4">Launch</span></h3><p data-i="p4p">We go live, and I stay around for tweaks.</p></div>
- </div>
-</div></section>
-
 <section id="work" style="background:#0f080b"><div class="wrap">
  <div class="rv"><div class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span data-i="w_e">WORK</span></div>
- <h2 data-i="w_t">Featured project</h2><p class="lead" data-i="w_p">A look at something I've built.</p></div>
- <a class="proj rv" href="https://github.com/Recanor/ff-api-panel" target="_blank" rel="noopener">
-  <div class="t"><h3><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>ff-api-panel</h3><p style="color:var(--mut);margin-top:10px;font-size:17px" data-i="w_d">Guide and docs for FF API: game lookups, code redemption and a REST API for Free Fire, PUBG and more. Bilingual, with examples in Python, Node, PHP and cURL.</p>
-  <div class="chips"><span class="chip">REST API</span><span class="chip">Free Fire</span><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">AR · EN</span></div></div>
-  <div class="btn solid" style="background:var(--red);border-color:var(--red);color:#fff"><span data-i="w_b">View on GitHub</span><svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg></div>
- </a>
+ <h2 data-i="w_t">Projects I built</h2><p class="lead" data-i="w_p">Websites and Telegram bots I've developed.</p></div>
+ <div class="pjs">
+  <a class="pj rv" href="https://ff-api.com" target="_blank" rel="noopener"><div class="th"><img src="assets/ffapi.png" alt="FF API" loading="lazy"></div><div class="bd"><div class="chips"><span class="chip" data-i="t_web">Website</span><span class="chip">REST API</span></div><h3>FF API</h3><p data-i="pj1">Game lookups, code redemption and a REST API for Free Fire, PUBG and more.</p></div><span class="go"><span data-i="b_site">Open site</span><svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a class="pj rv" href="https://t.me/Product_dzn_bot" target="_blank" rel="noopener"><div class="th"><img src="assets/productdzn.png" alt="Product dzn" loading="lazy"></div><div class="bd"><div class="chips"><span class="chip" data-i="t_bot">Telegram bot</span><span class="chip" data-i="t_store">Store tools</span></div><h3>Product dzn</h3><p data-i="pj2">Design your store's products from one place: edit product texts, prepare images and organise details fast.</p></div><span class="go"><span data-i="b_bot">Open bot</span><svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a class="pj rv" href="https://t.me/abo_al3bd_bot" target="_blank" rel="noopener"><div class="th tg"><svg class="ic" aria-hidden="true"><use href="#i-telegram"/></svg></div><div class="bd"><div class="chips"><span class="chip" data-i="t_bot">Telegram bot</span><span class="chip" data-i="t_cust">Client project</span></div><h3 data-i="pj3t">Instagram services bot</h3></div><span class="go"><span data-i="b_bot">Open bot</span><svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+ </div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
@@ -191,14 +194,14 @@ footer .brand svg{width:24px;height:22px}
 
 <script>
 document.documentElement.classList.add('js');
-const T={en:{n_about:"About",n_serv:"Services",n_proc:"Process",n_work:"Work",n_cont:"Contact",hello:"Available for new projects",iam:"I build",talk:"Let's talk",see:"See my work",a_e:"ABOUT",a_t:"A developer and designer behind clean, fast work.",a_p:"I'm Recanor. I turn ideas into websites, tools and brands that look sharp and work well, in Arabic and English.",f1:"Clean code",f1p:"Simple, fast and easy to maintain",f2:"Sharp design",f2p:"Memorable logos and tidy interfaces",f3:"Arabic & English",f3p:"Bilingual projects, RTL done right",s_e:"SERVICES",s_t:"What I can do for you",s_p:"Everything you need to launch and look good doing it.",s1:"Websites",s1p:"Fast, responsive sites that explain your product and bring visitors in.",s2:"Tools & APIs",s2p:"Bots, dashboards and API integrations that automate the boring parts.",s3:"Designs",s3p:"Logos, banners and brand kits with a clear, memorable identity.",p_e:"PROCESS",p_t:"Simple, from idea to launch",p_p:"A short path with no surprises.",p1:"Brief",p1p:"You tell me what you need and who it's for.",p2:"Design",p2p:"I sketch the look and agree it with you.",p3:"Build",p3p:"I build it clean, fast and responsive.",p4:"Launch",p4p:"We go live, and I stay around for tweaks.",w_e:"WORK",w_t:"Featured project",w_p:"A look at something I've built.",w_d:"Guide and docs for FF API: game lookups, code redemption and a REST API for Free Fire, PUBG and more. Bilingual, with examples in Python, Node, PHP and cURL.",w_b:"View on GitHub",c_e:"CONTACT",c_t:"Let's build something together",c_p:"Have a project or an idea? Message me and I'll reply fast.",words:["websites","tools & APIs","designs"],lb:"العربية"},
-ar:{n_about:"عني",n_serv:"خدماتي",n_proc:"طريقة العمل",n_work:"أعمالي",n_cont:"تواصل",hello:"متاح لمشاريع جديدة",iam:"أبني",talk:"لنتحدث",see:"شاهد أعمالي",a_e:"عني",a_t:"مطوّر ومصمّم وراء أعمال نظيفة وسريعة.",a_p:"أنا ريكانور. أحوّل الأفكار إلى مواقع وأدوات وهويات تبدو أنيقة وتعمل بإتقان، بالعربية والإنجليزية.",f1:"كود نظيف",f1p:"بسيط وسريع وسهل الصيانة",f2:"تصميم أنيق",f2p:"شعارات لا تُنسى وواجهات مرتبة",f3:"عربي وإنجليزي",f3p:"مشاريع بلغتين ودعم RTL متقن",s_e:"الخدمات",s_t:"ماذا أقدّم لك",s_p:"كل ما تحتاجه لتنطلق وتظهر بأفضل شكل.",s1:"المواقع",s1p:"مواقع سريعة ومتجاوبة تشرح منتجك وتجذب الزوّار.",s2:"أدوات وAPI",s2p:"بوتات ولوحات تحكم وتكاملات API تؤتمت الأعمال المملة.",s3:"التصاميم",s3p:"شعارات وبانرات وهويات بصرية واضحة ومميزة.",p_e:"طريقة العمل",p_t:"بسيطة من الفكرة حتى الإطلاق",p_p:"طريق قصير بلا مفاجآت.",p1:"الفكرة",p1p:"تخبرني بما تحتاجه ولمن هو.",p2:"التصميم",p2p:"أرسم الشكل ونتفق عليه معاً.",p3:"البناء",p3p:"أبنيه نظيفاً وسريعاً ومتجاوباً.",p4:"الإطلاق",p4p:"ننطلق وأبقى معك لأي تعديل.",w_e:"الأعمال",w_t:"مشروع مميز",w_p:"نظرة على مشروع قمت ببنائه.",w_d:"دليل وتوثيق FF API: استعلام عن الألعاب واستبدال الأكواد وREST API لفري فاير وPUBG وغيرها. بلغتين مع أمثلة بايثون وNode وPHP وcURL.",w_b:"افتح على GitHub",c_e:"تواصل",c_t:"لنبنِ شيئاً معاً",c_p:"عندك مشروع أو فكرة؟ راسلني وأرد بسرعة.",words:["مواقع","أدوات وAPI","تصاميم"],lb:"English"}};
+const T={en:{n_about:"About",n_serv:"Services",n_work:"Work",n_cont:"Contact",hello:"Programmer & designer",iam:"I build",talk:"Let's talk",see:"See my work",a_e:"ABOUT",a_t:"A programmer and designer behind clean, fast work.",a_p:"I'm Recanor. I'm a programmer building services, tools and Telegram bots, and a designer of brands. I make things that look sharp and work well, in Arabic and English.",f1:"Services & bots",f1p:"Telegram bots, tools and APIs",f2:"Sharp design",f2p:"Memorable logos and tidy interfaces",f3:"Arabic & English",f3p:"Bilingual projects, RTL done right",s_e:"SERVICES",s_t:"What I can do for you",s_p:"Everything you need to launch and look good doing it.",s1:"Websites",s1p:"Fast, responsive sites that explain your product and bring visitors in.",s2:"Tools & APIs",s2p:"Bots, dashboards and API integrations that automate the boring parts.",s3:"Designs",s3p:"Logos, banners and brand kits with a clear, memorable identity.",p_e:"PROCESS",p_t:"Simple, from idea to launch",p_p:"A short path with no surprises.",p1:"Brief",p1p:"You tell me what you need and who it's for.",p2:"Design",p2p:"I sketch the look and agree it with you.",p3:"Build",p3p:"I build it clean, fast and responsive.",p4:"Launch",p4p:"We go live, and I stay around for tweaks.",w_e:"WORK",w_t:"Projects I built",w_p:"Websites and Telegram bots I've developed.",s4:"Telegram bots",s4p:"Custom bots that handle requests, orders and services for you around the clock.",t_web:"Website",t_bot:"Telegram bot",t_store:"Store tools",t_cust:"Client project",pj1:"Game lookups, code redemption and a REST API for Free Fire, PUBG and more.",pj2:"Design your store's products from one place: edit product texts, prepare images and organise details fast.",pj3t:"Instagram services bot",b_site:"Open site",b_bot:"Open bot",w_d:"Guide and docs for FF API: game lookups, code redemption and a REST API for Free Fire, PUBG and more. Bilingual, with examples in Python, Node, PHP and cURL.",w_b:"View on GitHub",c_e:"CONTACT",c_t:"Let's build something together",c_p:"Have a project or an idea? Message me and I'll reply fast.",words:["websites","Telegram bots","services & tools","designs"],lb:"العربية"},
+ar:{n_about:"عني",n_serv:"خدماتي",n_work:"أعمالي",n_cont:"تواصل",hello:"مبرمج ومصمّم",iam:"أبني",talk:"لنتحدث",see:"شاهد أعمالي",a_e:"عني",a_t:"مبرمج ومصمّم وراء أعمال نظيفة وسريعة.",a_p:"أنا ريكانور. مبرمج خدمات وأدوات وبوتات تيليجرام، ومصمّم هويات. أصنع أشياء أنيقة وتعمل بإتقان، بالعربية والإنجليزية.",f1:"خدمات وبوتات",f1p:"بوتات تيليجرام وأدوات وAPI",f2:"تصميم أنيق",f2p:"شعارات لا تُنسى وواجهات مرتبة",f3:"عربي وإنجليزي",f3p:"مشاريع بلغتين ودعم RTL متقن",s_e:"الخدمات",s_t:"ماذا أقدّم لك",s_p:"كل ما تحتاجه لتنطلق وتظهر بأفضل شكل.",s1:"المواقع",s1p:"مواقع سريعة ومتجاوبة تشرح منتجك وتجذب الزوّار.",s2:"أدوات وAPI",s2p:"بوتات ولوحات تحكم وتكاملات API تؤتمت الأعمال المملة.",s3:"التصاميم",s3p:"شعارات وبانرات وهويات بصرية واضحة ومميزة.",p_e:"طريقة العمل",p_t:"بسيطة من الفكرة حتى الإطلاق",p_p:"طريق قصير بلا مفاجآت.",p1:"الفكرة",p1p:"تخبرني بما تحتاجه ولمن هو.",p2:"التصميم",p2p:"أرسم الشكل ونتفق عليه معاً.",p3:"البناء",p3p:"أبنيه نظيفاً وسريعاً ومتجاوباً.",p4:"الإطلاق",p4p:"ننطلق وأبقى معك لأي تعديل.",w_e:"الأعمال",w_t:"مشاريع طورتها",w_p:"مواقع وبوتات تيليجرام قمت بتطويرها.",s4:"بوتات تيليجرام",s4p:"بوتات مخصصة تتولى الطلبات والخدمات نيابةً عنك على مدار الساعة.",t_web:"موقع",t_bot:"بوت تيليجرام",t_store:"أدوات متاجر",t_cust:"مشروع لعميل",pj1:"استعلام عن الألعاب واستبدال الأكواد وREST API لفري فاير وPUBG وغيرها.",pj2:"صمّم منتجات متجرك من مكان واحد: عدّل نصوص المنتجات وجهّز الصور ورتّب التفاصيل بسرعة.",pj3t:"بوت خدمات إنستغرام",b_site:"افتح الموقع",b_bot:"افتح البوت",w_d:"دليل وتوثيق FF API: استعلام عن الألعاب واستبدال الأكواد وREST API لفري فاير وPUBG وغيرها. بلغتين مع أمثلة بايثون وNode وPHP وcURL.",w_b:"افتح على GitHub",c_e:"تواصل",c_t:"لنبنِ شيئاً معاً",c_p:"عندك مشروع أو فكرة؟ راسلني وأرد بسرعة.",words:["مواقع","بوتات تيليجرام","خدمات وأدوات","تصاميم"],lb:"English"}};
 let L='en',wi=0;const $=s=>document.querySelector(s);
 function apply(){document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);
- $('#ltxt').textContent=T[L].lb;$('#word').textContent=T[L].words[wi%3]}
+ $('#ltxt').textContent=T[L].lb;$('#word').textContent=T[L].words[wi%T[L].words.length]}
 $('#lang').onclick=()=>{L=L=='en'?'ar':'en';apply()};
-setInterval(()=>{wi++;$('#word').textContent=T[L].words[wi%3]},2200);
+setInterval(()=>{wi++;$('#word').textContent=T[L].words[wi%T[L].words.length]},2200);
 $('#y').textContent=new Date().getFullYear();
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
  document.querySelectorAll('.rv').forEach(e=>io.observe(e));}else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
