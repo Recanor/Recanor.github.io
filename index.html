@@ -18,143 +18,145 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#E11D2E;--red2:#ff4558;--bg:#0b0709;--card:#140b0f;--line:rgba(255,255,255,.09);--mut:#c9b4b8}
+:root{--bg:#090506;--panel:#120a0d;--red:#E11D2E;--red2:#ff4a5c;--line:rgba(255,255,255,.1);--mut:#bba8ac;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:#fff;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.ic{width:1.25em;height:1.25em;flex:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-/* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:20;backdrop-filter:blur(16px);background:rgba(11,7,9,.72);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.18em;font-size:17px}
-.brand svg{width:32px;height:30px}
-.links{display:flex;gap:6px;align-items:center}
-.links a.l{padding:8px 14px;border-radius:10px;color:#e6d3d6;font-size:15px;font-weight:500;transition:.2s}
-.links a.l:hover{background:rgba(255,255,255,.08);color:#fff}
-.lang{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.28);background:none;color:#fff;border-radius:99px;padding:7px 16px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;margin-inline-start:10px;transition:.2s}
-.lang:hover{background:#fff;color:var(--red)}
-/* hero */
-.hero{background:var(--red);position:relative;overflow:hidden;padding:150px 0 110px;min-height:min(100dvh,680px)}
-.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-30deg,transparent 0 28px,rgba(0,0,0,.055) 28px 30px)}
-.hero:after{content:"";position:absolute;top:-10%;bottom:-10%;width:240px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transform:skewX(-20deg);animation:sweep 8s linear infinite}
-@keyframes sweep{to{left:120%}}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
-.tag{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 16px;font-size:14px;font-weight:600}
-.tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
-@keyframes blink{50%{opacity:.25}}
-h1{font-size:clamp(48px,8.5vw,104px);line-height:1.05;margin:24px 0 6px;font-weight:700;letter-spacing:.07em}
-.ar{font-size:30px;font-weight:600;margin-bottom:18px}
-.role{font-size:22px;font-weight:500;min-height:40px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.role b{font-weight:700;background:rgba(0,0,0,.18);padding:2px 14px;border-radius:10px}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-flex;gap:10px;align-items:center;padding:14px 26px;border-radius:14px;font-weight:600;border:2px solid #fff;transition:.2s;font-size:16px}
-.btn.solid{background:#fff;color:var(--red)}
-.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.28)}
-.big{width:min(340px,80%);justify-self:center;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 22px 28px rgba(0,0,0,.3))}
-@keyframes float{50%{transform:translateY(-14px)}}
-/* sections */
-section{padding:100px 0}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--red2);font-weight:600;font-size:14px;letter-spacing:.06em;margin-bottom:10px}
-h2{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.25;margin-bottom:14px}
-.lead{color:var(--mut);max-width:62ch;font-size:18px;margin-bottom:44px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;transition:.3s;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-6px);border-color:rgba(225,29,46,.7);box-shadow:0 20px 44px rgba(225,29,46,.18)}
-.ico{width:54px;height:54px;border-radius:16px;background:var(--red);display:grid;place-items:center;margin-bottom:20px;font-size:26px}
-.card h3{font-size:20px;font-weight:600;margin-bottom:8px}
-.card p{color:var(--mut);font-size:16px}
-/* about */
-.about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.facts{display:grid;gap:14px}
-.fact{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.fact .ico{width:44px;height:44px;margin:0;border-radius:12px;font-size:22px}
-.fact b{display:block;font-weight:600}
-.fact span{color:var(--mut);font-size:14.5px}
-/* process */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
-.step{padding:26px;border-radius:22px;border:1px dashed rgba(255,255,255,.2);position:relative}
-.step .n{font-size:13px;font-weight:700;color:var(--red2);letter-spacing:.1em}
-.step h3{margin:14px 0 6px;font-weight:600;font-size:19px;display:flex;gap:10px;align-items:center}
-.step p{color:var(--mut);font-size:15.5px}
-/* work */
-.proj{display:flex;gap:30px;align-items:center;background:linear-gradient(135deg,#1c0c11,#140b0f);border:1px solid var(--line);border-radius:26px;padding:38px;flex-wrap:wrap;transition:.3s}
-.proj:hover{border-color:var(--red);transform:translateY(-4px)}
-.proj .t{flex:1;min-width:260px}
-.proj h3{font-size:28px;font-weight:700;display:flex;gap:12px;align-items:center}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chip{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:3px 14px;font-size:13px;color:#f0d9dc}
-.pjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.pj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.3s}
-.pj:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 22px 46px rgba(225,29,46,.18)}
-.pj .th{height:170px;display:grid;place-items:center;background:#fff}
-.pj .th img{height:118px;width:118px;object-fit:contain}
-.pj .th.ig{background:linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5);color:#fff}
-.pj .th.ig .ic{width:72px;height:72px}
-.pj .bd{padding:24px 26px 8px;flex:1}
-.pj h3{font-size:22px;font-weight:700;margin:12px 0 6px}
-.pj p{color:var(--mut);font-size:15.5px}
-.pj .chips{margin-top:0}
-.pj .go{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:16px 26px 22px;font-weight:600;color:var(--red2)}
-.pj .go .arrow{transition:transform .2s}.pj:hover .go .arrow{transform:translate(3px,-3px)}[dir=rtl] .pj:hover .go .arrow{transform:scaleX(-1) translate(3px,-3px)}
-
-.svcs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;border-top:1px solid var(--line)}
-.svcs li{display:flex;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
-.svcs .ico{margin:0;flex:none}
-.svcs h3{font-size:20px;font-weight:600;margin-bottom:4px}.svcs p{color:var(--mut);font-size:16px;max-width:46ch}
-.skip{position:absolute;inset-inline-start:12px;top:-60px;background:#fff;color:var(--red);padding:10px 16px;border-radius:10px;font-weight:600;z-index:50}
-.skip:focus{top:12px}
+.ic{width:1.2em;height:1.2em;flex:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
-.contact :focus-visible,.hero :focus-visible{outline-color:#111}
-.lang{min-height:44px}
-.hero .wrap>div>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-.hero .wrap>div>*:nth-child(2){animation-delay:.08s}.hero .wrap>div>*:nth-child(3){animation-delay:.16s}.hero .wrap>div>*:nth-child(4){animation-delay:.24s}.hero .wrap>div>*:nth-child(5){animation-delay:.32s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.hero.off:after,.hero.off .big{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:860px){.svcs{grid-template-columns:1fr}}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:#fff;color:var(--red);padding:10px 16px;border-radius:10px;font-weight:600;z-index:100}.skip:focus{top:12px}
+#bar{position:fixed;top:0;inset-inline:0;height:3px;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:60}
+[dir=rtl] #bar{transform-origin:right}
+/* nav */
+nav{position:fixed;top:3px;inset-inline:0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.s{background:rgba(9,5,6,.78);backdrop-filter:blur(16px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.2em;font-size:16px}
+.brand svg{width:30px;height:28px}
+.links{display:flex;align-items:center;gap:4px}
+.links a.l{padding:9px 16px;border-radius:99px;font-size:15px;font-weight:500;color:#e9d9dc;transition:.25s}
+.links a.l:hover{background:rgba(255,255,255,.09);color:#fff}
+.lang{display:inline-flex;gap:8px;align-items:center;min-height:44px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:99px;padding:0 18px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;margin-inline-start:10px;transition:.25s}
+.lang:hover{background:#fff;color:#111}
+/* hero */
+.hero{position:relative;min-height:100dvh;display:flex;align-items:center;overflow:hidden;padding:120px 0 90px;background:radial-gradient(900px 600px at var(--mx,70%) var(--my,30%),rgba(225,29,46,.38),transparent 60%),var(--bg)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent);-webkit-mask-image:radial-gradient(70% 70% at 60% 40%,#000,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;width:100%}
+.tag{display:inline-flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);border-radius:99px;padding:7px 18px;font-size:14px;font-weight:500;color:#f1dfe2}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--red2);box-shadow:0 0 0 0 rgba(255,74,92,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,74,92,0)}100%{box-shadow:0 0 0 0 rgba(255,74,92,0)}}
+h1{font-size:clamp(56px,10.5vw,150px);line-height:.98;font-weight:700;letter-spacing:.04em;margin:26px 0 8px;display:flex;direction:ltr}
+h1 span{display:inline-block;animation:letter .9s var(--ease) both;animation-delay:calc(.15s + var(--i)*.07s)}
+@keyframes letter{from{opacity:0;transform:translateY(60%) rotate(4deg);filter:blur(8px)}}
+.ar{font-size:clamp(26px,3.4vw,40px);font-weight:600;color:var(--red2);margin-bottom:18px;animation:fade .9s .8s both}
+.role{font-size:clamp(19px,2vw,24px);font-weight:500;display:flex;gap:12px;align-items:center;flex-wrap:wrap;animation:fade .9s 1s both;color:#efdfe2}
+.role b{font-weight:700;color:#fff;padding:3px 16px;border-radius:12px;background:linear-gradient(135deg,var(--red),#a30f1d);display:inline-block;min-width:150px;text-align:center;transition:opacity .3s,transform .3s}
+.role b.sw{opacity:0;transform:translateY(8px)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;animation:fade .9s 1.2s both}
+.btn{display:inline-flex;gap:10px;align-items:center;min-height:52px;padding:0 28px;border-radius:99px;font-weight:600;font-size:16px;border:1.5px solid rgba(255,255,255,.35);transition:transform .25s var(--ease),background .25s,box-shadow .25s,color .25s}
+.btn.solid{background:var(--red);border-color:var(--red);box-shadow:0 10px 34px rgba(225,29,46,.45)}
+.btn:hover{transform:translateY(-3px)}
+.btn.solid:hover{box-shadow:0 16px 44px rgba(225,29,46,.65)}
+.btn:not(.solid):hover{background:#fff;color:#111}
+.btn .ic{transition:transform .25s}.btn:hover .ic{transform:translateX(4px)}[dir=rtl] .btn:hover .ic{transform:scaleX(-1) translateX(4px)}
+.art{position:relative;justify-self:center;width:min(420px,86%);aspect-ratio:1;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.22);animation:spin 40s linear infinite}
+.ring.b{inset:12%;border-style:solid;border-color:rgba(225,29,46,.45);animation-duration:26s;animation-direction:reverse}
+.ring:after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--red2);box-shadow:0 0 18px var(--red2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(225,29,46,.5),transparent 70%);filter:blur(30px);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.7}}
+.mark{position:relative;width:62%;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(225,29,46,.45))}
+.mark path{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:1.6;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s .3s var(--ease) forwards,fillin .8s 1.7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillin{to{fill-opacity:1;stroke-width:0}}
+@keyframes float{50%{transform:translateY(-14px)}}
+.scroll{position:absolute;bottom:26px;left:50%;translate:-50% 0;width:26px;height:42px;border:1.5px solid rgba(255,255,255,.4);border-radius:14px;opacity:.8}
+.scroll:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(14px);opacity:0}}
+/* marquee */
+.mq{background:var(--red);overflow:hidden;direction:ltr;border-block:1px solid rgba(0,0,0,.2);transform:skewY(-1.2deg);margin:-14px 0;position:relative;z-index:3}
+.mq .tr{display:flex;width:max-content;animation:mq 32s linear infinite}
+.mq:hover .tr{animation-play-state:paused}
+.mi{display:inline-flex;align-items:center;gap:22px;padding:18px 22px;font-size:clamp(20px,2.6vw,30px);font-weight:700;white-space:nowrap}
+.mi .ic{width:.9em;height:.9em;opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:130px 0;position:relative}
+.kicker{font-size:15px;font-weight:600;color:var(--red2);margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.kicker:before{content:"";width:34px;height:2px;background:var(--red2)}
+h2{font-size:clamp(32px,5vw,58px);font-weight:700;line-height:1.15;margin-bottom:18px;letter-spacing:-.01em}
+.statement{font-size:clamp(24px,3.6vw,44px);font-weight:600;line-height:1.45;max-width:24em}
+.statement .w{opacity:.2;transition:opacity .35s}
+.statement .w.on{opacity:1}
+.facts{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+.fact{display:flex;gap:12px;align-items:center;padding:12px 22px 12px 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);font-weight:500;transition:.3s}
+.fact:hover{border-color:var(--red);transform:translateY(-3px)}
+.fact .ic{width:34px;height:34px;padding:8px;border-radius:50%;background:var(--red)}
+.lead{color:var(--mut);font-size:18px;max-width:58ch;margin-bottom:46px}
+/* services */
+.rows{border-top:1px solid var(--line)}
+.row{position:relative;display:grid;grid-template-columns:76px 1fr 1.1fr 40px;gap:24px;align-items:center;padding:34px 8px;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
+.row:before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);z-index:-1}
+[dir=rtl] .row:before{transform-origin:right}
+.row:hover:before,.row:focus-within:before{transform:scaleX(1)}
+.row .ico{width:60px;height:60px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:28px;transition:.4s}
+.row:hover .ico{background:#fff;color:var(--red);transform:rotate(-8deg) scale(1.05)}
+.row h3{font-size:clamp(24px,3vw,36px);font-weight:700;line-height:1.2}
+.row p{color:var(--mut);font-size:16.5px;transition:color .3s}
+.row:hover p{color:#fff}
+.row .go{font-size:26px;opacity:.35;transition:.4s}.row:hover .go{opacity:1;transform:translateX(6px)}[dir=rtl] .row:hover .go{transform:scaleX(-1) translateX(6px)}
+[dir=rtl] .row .go{transform:scaleX(-1)}
+/* work */
+.pjs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;perspective:1200px}
+.pj{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:28px;overflow:hidden;transform-style:preserve-3d;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s;will-change:transform}
+.pj:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--px,50%) var(--py,0%),rgba(225,29,46,.28),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
+.pj:hover{border-color:rgba(225,29,46,.8);box-shadow:0 30px 70px rgba(225,29,46,.22)}
+.pj:hover:before{opacity:1}
+.th{height:190px;display:grid;place-items:center;background:#fff}
+.th img{width:120px;height:120px;object-fit:contain;transition:transform .5s var(--ease)}
+.pj:hover .th img,.pj:hover .th .ic{transform:scale(1.12) rotate(-3deg)}
+.th.ig{background:linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5);color:#fff}
+.th.ig .ic{width:76px;height:76px;transition:transform .5s var(--ease)}
+.bd{padding:26px 28px 6px;flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px 14px;font-size:13px;color:#f0dde0}
+.pj h3{font-size:26px;font-weight:700;margin:14px 0 6px}
+.pj p{color:var(--mut);font-size:15.5px}
+.pj .gop{display:flex;justify-content:space-between;align-items:center;padding:18px 28px 24px;font-weight:600;color:var(--red2)}
+.pj .gop .ic{font-size:22px;transition:transform .3s}.pj:hover .gop .ic{transform:translate(4px,-4px)}[dir=rtl] .pj .gop .ic{transform:scaleX(-1)}[dir=rtl] .pj:hover .gop .ic{transform:scaleX(-1) translate(4px,-4px)}
 /* contact */
-.contact{background:var(--red);position:relative;overflow:hidden;text-align:center}
-.contact:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-30deg,transparent 0 28px,rgba(0,0,0,.055) 28px 30px)}
-.contact .wrap{position:relative}
-.contact .eyebrow{color:#fff;opacity:.9}
-.contact .lead{color:#ffe3e6;margin-inline:auto}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:820px;margin:0 auto}
-.cc{display:flex;gap:14px;align-items:center;background:#fff;color:#2a0a10;border-radius:18px;padding:18px 22px;text-align:start;transition:.25s}
-.cc:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(0,0,0,.3)}
-.cc .ico{margin:0;width:48px;height:48px;border-radius:14px;font-size:24px;color:#fff}
-.cc b{display:block;font-weight:600}
-.cc span{font-size:14px;color:#7a5057;direction:ltr;display:inline-block}
-footer{padding:34px 0;background:#070405;color:#a48c90;font-size:14.5px}
+.contact{background:var(--red);overflow:hidden;text-align:center;padding:140px 0}
+.contact:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-30deg,transparent 0 28px,rgba(0,0,0,.07) 28px 30px)}
+.contact:after{content:"";position:absolute;inset:-20%;background:radial-gradient(500px 360px at var(--cx,50%) var(--cy,50%),rgba(255,255,255,.22),transparent 60%);pointer-events:none}
+.contact .wrap{position:relative;z-index:2}
+.contact .kicker{justify-content:center;color:#fff}.contact .kicker:before{background:#fff}
+.contact h2{font-size:clamp(40px,8vw,104px);line-height:1.02;margin-bottom:20px}
+.contact .lead{color:#ffe5e8;margin:0 auto 46px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:860px;margin:0 auto}
+.cc{display:flex;gap:14px;align-items:center;background:#fff;color:#240a0f;border-radius:22px;padding:18px 22px;text-align:start;transition:transform .3s var(--ease),box-shadow .3s}
+.cc:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.cc .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:26px;color:#fff;flex:none}
+.cc b{display:block;font-weight:700}.cc span{font-size:14px;color:#7d545b;direction:ltr;display:inline-block}
+footer{padding:36px 0;background:#050304;color:#a28c90;font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-footer .brand{font-size:14px;color:#fff}
-footer .brand svg{width:24px;height:22px}
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+footer .brand{font-size:14px;color:#fff}footer .brand svg{width:24px;height:22px}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
-[dir=rtl] .arrow{transform:scaleX(-1)}
-@media(max-width:860px){.hero .wrap,.about{grid-template-columns:1fr}.hero{padding-top:120px;text-align:center}.hero .cta,.role{justify-content:center}.big{order:-1;width:170px}.links a.l{display:none}}
-@media(max-width:600px){
-.wrap{padding:0 18px}
-nav .wrap{height:60px}.brand{font-size:15px;letter-spacing:.14em}.brand svg{width:28px;height:26px}
-.lang{padding:6px 12px;font-size:13px;margin-inline-start:0}
-.hero{padding:96px 0 64px}.hero .wrap{gap:22px}
-.big{width:130px}
-h1{font-size:clamp(40px,13vw,64px);letter-spacing:.05em}
-.ar{font-size:24px}.role{font-size:19px}
-.cta{margin-top:24px;gap:10px}.btn{padding:12px 20px;font-size:15px}
-section{padding:64px 0}
-.lead{font-size:16px;margin-bottom:30px}
-.pjs{grid-template-columns:1fr}
-.grid3{grid-template-columns:1fr 1fr;gap:14px}.card{padding:20px}.card h3{font-size:17px}.card p{font-size:14.5px}.ico{width:46px;height:46px;margin-bottom:14px}
-.cards{grid-template-columns:1fr}
-footer .wrap{justify-content:center;text-align:center}
+.hero.off *{animation-play-state:paused!important}
+@media(max-width:900px){
+.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .cta,.role,.hero .tag{justify-content:center}h1{justify-content:center}.art{order:-1;width:min(240px,60%)}
+.links a.l{display:none}.pjs{grid-template-columns:1fr}.row{grid-template-columns:60px 1fr;gap:14px 18px;padding:26px 4px}.row p{grid-column:1/-1}.row .go{display:none}
+.row .ico{width:52px;height:52px}.scroll{display:none}
 }
-@media(max-width:380px){.grid3{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:0 20px}section{padding:84px 0}.hero{padding:96px 0 70px}nav .wrap{height:62px}.brand{font-size:14px;letter-spacing:.14em}.lang{padding:0 14px;margin-inline-start:0}.contact{padding:90px 0}.cards{grid-template-columns:1fr}.mi{padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.mark path{stroke-dashoffset:0;fill-opacity:1;stroke-width:0}.js .rv{opacity:1;transform:none}.statement .w{opacity:1}}
 </style>
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-globe" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></symbol>
 <symbol id="i-code" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></symbol>
@@ -173,73 +175,100 @@ footer .wrap{justify-content:center;text-align:center}
 <symbol id="i-rocket" viewBox="0 0 256 256" fill="currentColor"><path d="M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z"/></symbol>
 <symbol id="i-send" viewBox="0 0 256 256" fill="currentColor"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></symbol>
 </defs></svg>
-<nav aria-label="Main"><div class="wrap">
- <a class="brand" href="#top"><svg class="" viewBox="0 0 217 203" aria-hidden="true"><path d="M60.50 0.25L5.38 105.38L5.88 106.25L31.00 106.25L31.88 107.62L0.00 201.88L132.88 69.38L132.38 68.62L70.12 68.62L69.12 67.38L69.00 55.75L69.88 55.12L145.62 55.12L149.38 55.88L153.12 57.75L156.88 61.12L158.88 64.12L160.50 68.88L160.75 73.50L158.62 80.00L93.88 157.12L208.75 202.25L208.50 201.00L165.00 141.00L165.25 139.75L205.62 94.25L209.50 88.12L213.50 79.00L215.50 71.75L216.62 63.38L216.62 55.88L215.75 48.75L213.88 41.38L211.75 35.75L208.50 29.38L204.75 23.75L197.62 15.88L188.62 9.00L178.25 3.88L167.25 0.88L157.62 0.00Z" fill="#E11D2E"/></svg><span>RECANOR</span></a>
+<a class="skip" href="#about">Skip to content</a>
+<div id="bar"></div>
+<nav id="nav" aria-label="Main"><div class="wrap">
+ <a class="brand" href="#top" aria-label="Recanor"><svg viewBox="0 0 217 203" aria-hidden="true"><path d="M60.50 0.25L5.38 105.38L5.88 106.25L31.00 106.25L31.88 107.62L0.00 201.88L132.88 69.38L132.38 68.62L70.12 68.62L69.12 67.38L69.00 55.75L69.88 55.12L145.62 55.12L149.38 55.88L153.12 57.75L156.88 61.12L158.88 64.12L160.50 68.88L160.75 73.50L158.62 80.00L93.88 157.12L208.75 202.25L208.50 201.00L165.00 141.00L165.25 139.75L205.62 94.25L209.50 88.12L213.50 79.00L215.50 71.75L216.62 63.38L216.62 55.88L215.75 48.75L213.88 41.38L211.75 35.75L208.50 29.38L204.75 23.75L197.62 15.88L188.62 9.00L178.25 3.88L167.25 0.88L157.62 0.00Z" fill="#E11D2E"/></svg><span>RECANOR</span></a>
  <div class="links"><a class="l" href="#about" data-i="n_about">About</a><a class="l" href="#services" data-i="n_serv">Services</a><a class="l" href="#work" data-i="n_work">Work</a><a class="l" href="#contact" data-i="n_cont">Contact</a>
  <button class="lang" id="lang" type="button" aria-label="Switch language / تغيير اللغة"><svg class="ic" aria-hidden="true"><use href="#i-lang"/></svg><span id="ltxt">العربية</span></button></div>
 </div></nav>
-
-<main><header class="hero" id="top"><div class="wrap">
+<main>
+<header class="hero" id="top"><div class="wrap">
  <div>
   <span class="tag"><i></i><span data-i="hello">Programmer &amp; designer</span></span>
-  <h1>RECANOR</h1>
+  <h1 aria-label="RECANOR"><span style="--i:0">R</span><span style="--i:1">E</span><span style="--i:2">C</span><span style="--i:3">A</span><span style="--i:4">N</span><span style="--i:5">O</span><span style="--i:6">R</span></h1>
   <div class="ar">ريكانور</div>
-  <div class="role"><span data-i="iam">I build</span> <b id="word">websites</b></div>
-  <div class="cta"><a class="btn solid" href="#contact"><span data-i="talk">Let's talk</span><svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="#work" data-i="see">See my work</a></div>
+  <div class="role"><span data-i="iam">I build</span><b id="word">websites</b></div>
+  <div class="cta"><a class="btn solid" href="#contact"><span data-i="talk">Let's talk</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="#work" data-i="see">See my work</a></div>
  </div>
- <svg class="big" viewBox="0 0 217 203" aria-hidden="true"><path d="M60.50 0.25L5.38 105.38L5.88 106.25L31.00 106.25L31.88 107.62L0.00 201.88L132.88 69.38L132.38 68.62L70.12 68.62L69.12 67.38L69.00 55.75L69.88 55.12L145.62 55.12L149.38 55.88L153.12 57.75L156.88 61.12L158.88 64.12L160.50 68.88L160.75 73.50L158.62 80.00L93.88 157.12L208.75 202.25L208.50 201.00L165.00 141.00L165.25 139.75L205.62 94.25L209.50 88.12L213.50 79.00L215.50 71.75L216.62 63.38L216.62 55.88L215.75 48.75L213.88 41.38L211.75 35.75L208.50 29.38L204.75 23.75L197.62 15.88L188.62 9.00L178.25 3.88L167.25 0.88L157.62 0.00Z" fill="#fff"/></svg>
+ <div class="art" aria-hidden="true"><div class="glow"></div><div class="ring"></div><div class="ring b"></div>
+  <svg class="mark" viewBox="-4 -4 225 211"><path d="M60.50 0.25L5.38 105.38L5.88 106.25L31.00 106.25L31.88 107.62L0.00 201.88L132.88 69.38L132.38 68.62L70.12 68.62L69.12 67.38L69.00 55.75L69.88 55.12L145.62 55.12L149.38 55.88L153.12 57.75L156.88 61.12L158.88 64.12L160.50 68.88L160.75 73.50L158.62 80.00L93.88 157.12L208.75 202.25L208.50 201.00L165.00 141.00L165.25 139.75L205.62 94.25L209.50 88.12L213.50 79.00L215.50 71.75L216.62 63.38L216.62 55.88L215.75 48.75L213.88 41.38L211.75 35.75L208.50 29.38L204.75 23.75L197.62 15.88L188.62 9.00L178.25 3.88L167.25 0.88L157.62 0.00Z"/></svg></div>
+ <div class="scroll" aria-hidden="true"></div>
 </div></header>
 
-<section id="about"><div class="wrap about">
- <div><h2 data-i="a_t">A programmer and designer behind clean, fast work.</h2>
-  <p class="lead" style="margin-bottom:0" data-i="a_p">I'm a programmer building services, tools and Telegram bots, and a designer of brands. I make things that look sharp and work well, in Arabic and English.</p>
- </div>
+<div class="mq" aria-hidden="true"><div class="tr"><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m0">Websites</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m1">Telegram bots</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m2">APIs & tools</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m3">Brand design</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m4">Automation</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m5">Logos</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m0">Websites</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m1">Telegram bots</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m2">APIs & tools</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m3">Brand design</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m4">Automation</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m5">Logos</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m0">Websites</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m1">Telegram bots</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m2">APIs & tools</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m3">Brand design</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m4">Automation</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m5">Logos</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m0">Websites</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m1">Telegram bots</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m2">APIs & tools</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m3">Brand design</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m4">Automation</b></span><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><b data-i="m5">Logos</b></span></div></div>
+
+<section id="about"><div class="wrap">
+ <div class="kicker rv" data-i="a_k">About</div>
+ <p class="statement" id="st" data-i="a_s">I'm Recanor, a programmer who builds services, tools and Telegram bots, and a designer who gives them a face. Clean, fast and made to last, in Arabic and English.</p>
  <div class="facts">
-  <div class="fact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></div><div><b data-i="f1">Services &amp; bots</b><span data-i="f1p">Telegram bots, tools and APIs</span></div></div>
-  <div class="fact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></div><div><b data-i="f2">Sharp design</b><span data-i="f2p">Memorable logos and tidy interfaces</span></div></div>
-  <div class="fact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-lang"/></svg></div><div><b data-i="f3">Arabic &amp; English</b><span data-i="f3p">Bilingual projects, RTL done right</span></div></div>
+  <div class="fact rv"><svg class="ic" aria-hidden="true"><use href="#i-robot"/></svg><span data-i="f1">Services &amp; bots</span></div>
+  <div class="fact rv" style="--d:.08s"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span data-i="f2">Sharp design</span></div>
+  <div class="fact rv" style="--d:.16s"><svg class="ic" aria-hidden="true"><use href="#i-lang"/></svg><span data-i="f3">Arabic &amp; English</span></div>
  </div>
 </div></section>
 
-<section id="services" style="background:#0f080b"><div class="wrap">
- <h2 data-i="s_t">What I can do for you</h2><p class="lead" data-i="s_p">Everything you need to launch and look good doing it.</p>
- <ul class="svcs">
-  <li><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div><div><h3 data-i="s1">Websites</h3><p data-i="s1p">Fast, responsive sites that explain your product and bring visitors in.</p></div></li>
-  <li><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-robot"/></svg></div><div><h3 data-i="s4">Telegram bots</h3><p data-i="s4p">Custom bots that handle requests, orders and services for you around the clock.</p></div></li>
-  <li><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></div><div><h3 data-i="s2">Tools &amp; APIs</h3><p data-i="s2p">Bots, dashboards and API integrations that automate the boring parts.</p></div></li>
-  <li><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></div><div><h3 data-i="s3">Designs</h3><p data-i="s3p">Logos, banners and brand kits with a clear, memorable identity.</p></div></li>
- </ul>
+<section id="services" style="background:#0d0709"><div class="wrap">
+ <div class="kicker rv" data-i="s_k">Services</div>
+ <h2 class="rv" data-i="s_t">What I can do for you</h2>
+ <p class="lead rv" data-i="s_p">Everything you need to launch and look good doing it.</p>
+ <div class="rows">
+  <a class="row rv" href="#contact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div><h3 data-i="s1">Websites</h3><p data-i="s1p">Fast, responsive sites that explain your product and bring visitors in.</p><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a class="row rv" href="#contact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-robot"/></svg></div><h3 data-i="s4">Telegram bots</h3><p data-i="s4p">Custom bots that handle requests, orders and services for you around the clock.</p><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a class="row rv" href="#contact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></div><h3 data-i="s2">Tools &amp; APIs</h3><p data-i="s2p">Bots, dashboards and API integrations that automate the boring parts.</p><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a class="row rv" href="#contact"><div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></div><h3 data-i="s3">Designs</h3><p data-i="s3p">Logos, banners and brand kits with a clear, memorable identity.</p><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+ </div>
 </div></section>
 
-<section id="work" style="background:#0f080b"><div class="wrap">
- <div><h2 data-i="w_t">Projects I built</h2><p class="lead" data-i="w_p">Websites and Telegram bots I've developed.</p></div>
+<section id="work"><div class="wrap">
+ <div class="kicker rv" data-i="w_k">Work</div>
+ <h2 class="rv" data-i="w_t">Projects I built</h2>
+ <p class="lead rv" data-i="w_p">Websites and Telegram bots I've developed.</p>
  <div class="pjs">
-  <a class="pj" href="https://ff-api.com" target="_blank" rel="noopener"><div class="th"><img src="assets/ffapi.png" alt="FF API" loading="lazy"></div><div class="bd"><div class="chips"><span class="chip" data-i="t_web">Website</span><span class="chip">REST API</span></div><h3>FF API</h3><p data-i="pj1">Game lookups, code redemption and a REST API for Free Fire, PUBG and more.</p></div><span class="go"><span data-i="b_site">Open site</span><svg class="ic arrow" aria-hidden="true"><use href="#i-arrowup"/></svg></span></a>
-  <a class="pj" href="https://t.me/Product_dzn_bot" target="_blank" rel="noopener"><div class="th"><img src="assets/productdzn.png" alt="Product dzn" loading="lazy"></div><div class="bd"><div class="chips"><span class="chip" data-i="t_bot">Telegram bot</span><span class="chip" data-i="t_store">Store tools</span></div><h3>Product dzn</h3><p data-i="pj2">Design your store's products from one place: edit product texts, prepare images and organise details fast.</p></div><span class="go"><span data-i="b_bot">Open bot</span><svg class="ic arrow" aria-hidden="true"><use href="#i-arrowup"/></svg></span></a>
-  <a class="pj" href="https://t.me/abo_al3bd_bot" target="_blank" rel="noopener"><div class="th ig"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></div><div class="bd"><div class="chips"><span class="chip" data-i="t_bot">Telegram bot</span><span class="chip" data-i="t_cust">Client project</span></div><h3 data-i="pj3t">Instagram services bot</h3><p data-i="pj3">Built for a client: unbanning Instagram accounts, recovering disabled ones, handling restrictions and sending custom appeals.</p></div><span class="go"><span data-i="b_bot">Open bot</span><svg class="ic arrow" aria-hidden="true"><use href="#i-arrowup"/></svg></span></a>
+  <a class="pj rv" href="https://ff-api.com" target="_blank" rel="noopener"><div class="th"><img src="assets/ffapi.png" alt="FF API" loading="lazy"></div><div class="bd"><div class="chips"><span class="chip" data-i="t_web">Website</span><span class="chip">REST API</span></div><h3>FF API</h3><p data-i="pj1">Game lookups, code redemption and a REST API for Free Fire, PUBG and more.</p></div><span class="gop"><span data-i="b_site">Open site</span><svg class="ic" aria-hidden="true"><use href="#i-arrowup"/></svg></span></a>
+  <a class="pj rv" style="--d:.1s" href="https://t.me/Product_dzn_bot" target="_blank" rel="noopener"><div class="th"><img src="assets/productdzn.png" alt="Product dzn" loading="lazy"></div><div class="bd"><div class="chips"><span class="chip" data-i="t_bot">Telegram bot</span><span class="chip" data-i="t_store">Store tools</span></div><h3>Product dzn</h3><p data-i="pj2">Design your store's products from one place: edit product texts, prepare images and organise details fast.</p></div><span class="gop"><span data-i="b_bot">Open bot</span><svg class="ic" aria-hidden="true"><use href="#i-arrowup"/></svg></span></a>
+  <a class="pj rv" style="--d:.2s" href="https://t.me/abo_al3bd_bot" target="_blank" rel="noopener"><div class="th ig"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></div><div class="bd"><div class="chips"><span class="chip" data-i="t_bot">Telegram bot</span><span class="chip" data-i="t_cust">Client project</span></div><h3 data-i="pj3t">Instagram services bot</h3><p data-i="pj3">Built for a client: unbanning Instagram accounts, recovering disabled ones, handling restrictions and sending custom appeals.</p></div><span class="gop"><span data-i="b_bot">Open bot</span><svg class="ic" aria-hidden="true"><use href="#i-arrowup"/></svg></span></a>
  </div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
- <div><h2 data-i="c_t">Let's build something together</h2><p class="lead" data-i="c_p">Have a project or an idea? Message me and I'll reply fast.</p></div>
+ <div class="kicker rv" data-i="c_k">Contact</div>
+ <h2 class="rv" data-i="c_t">Let's build something together</h2>
+ <p class="lead rv" data-i="c_p">Have a project or an idea? Message me and I'll reply fast.</p>
  <div class="cards">
-  <a class="cc" href="https://wa.me/962791940357" target="_blank" rel="noopener"><div class="ico" style="background:#25D366"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></div><div><b>WhatsApp</b><span>+962 79 194 0357</span></div></a>
-  <a class="cc" href="https://t.me/su9xv" target="_blank" rel="noopener"><div class="ico" style="background:#229ED9"><svg class="ic" aria-hidden="true"><use href="#i-telegram"/></svg></div><div><b>Telegram</b><span>@su9xv</span></div></a>
-  <a class="cc" href="https://github.com/Recanor" target="_blank" rel="noopener"><div class="ico" style="background:#24292f"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></div><div><b>GitHub</b><span>@Recanor</span></div></a>
+  <a class="cc rv" href="https://wa.me/962791940357" target="_blank" rel="noopener"><div class="ico" style="background:#25D366"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></div><div><b>WhatsApp</b><span>+962 79 194 0357</span></div></a>
+  <a class="cc rv" style="--d:.08s" href="https://t.me/su9xv" target="_blank" rel="noopener"><div class="ico" style="background:#229ED9"><svg class="ic" aria-hidden="true"><use href="#i-telegram"/></svg></div><div><b>Telegram</b><span>@su9xv</span></div></a>
+  <a class="cc rv" style="--d:.16s" href="https://github.com/Recanor" target="_blank" rel="noopener"><div class="ico" style="background:#24292f"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></div><div><b>GitHub</b><span>@Recanor</span></div></a>
  </div>
 </div></section>
-</main><footer><div class="wrap"><a class="brand" href="#top"><svg class="" viewBox="0 0 217 203" aria-hidden="true"><path d="M60.50 0.25L5.38 105.38L5.88 106.25L31.00 106.25L31.88 107.62L0.00 201.88L132.88 69.38L132.38 68.62L70.12 68.62L69.12 67.38L69.00 55.75L69.88 55.12L145.62 55.12L149.38 55.88L153.12 57.75L156.88 61.12L158.88 64.12L160.50 68.88L160.75 73.50L158.62 80.00L93.88 157.12L208.75 202.25L208.50 201.00L165.00 141.00L165.25 139.75L205.62 94.25L209.50 88.12L213.50 79.00L215.50 71.75L216.62 63.38L216.62 55.88L215.75 48.75L213.88 41.38L211.75 35.75L208.50 29.38L204.75 23.75L197.62 15.88L188.62 9.00L178.25 3.88L167.25 0.88L157.62 0.00Z" fill="#E11D2E"/></svg><span>RECANOR</span></a><span>© <span id="y"></span> Recanor · ريكانور</span></div></footer>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 217 203" aria-hidden="true"><path d="M60.50 0.25L5.38 105.38L5.88 106.25L31.00 106.25L31.88 107.62L0.00 201.88L132.88 69.38L132.38 68.62L70.12 68.62L69.12 67.38L69.00 55.75L69.88 55.12L145.62 55.12L149.38 55.88L153.12 57.75L156.88 61.12L158.88 64.12L160.50 68.88L160.75 73.50L158.62 80.00L93.88 157.12L208.75 202.25L208.50 201.00L165.00 141.00L165.25 139.75L205.62 94.25L209.50 88.12L213.50 79.00L215.50 71.75L216.62 63.38L216.62 55.88L215.75 48.75L213.88 41.38L211.75 35.75L208.50 29.38L204.75 23.75L197.62 15.88L188.62 9.00L178.25 3.88L167.25 0.88L157.62 0.00Z" fill="#E11D2E"/></svg><span>RECANOR</span></a><span>© <span id="y"></span> Recanor · ريكانور</span></div></footer>
 
 <script>
-const T={en:{n_about:"About",n_serv:"Services",n_work:"Work",n_cont:"Contact",hello:"Programmer & designer",iam:"I build",talk:"Let's talk",see:"See my work",a_e:"ABOUT",a_t:"A programmer and designer behind clean, fast work.",a_p:"I'm a programmer building services, tools and Telegram bots, and a designer of brands. I make things that look sharp and work well, in Arabic and English.",f1:"Services & bots",f1p:"Telegram bots, tools and APIs",f2:"Sharp design",f2p:"Memorable logos and tidy interfaces",f3:"Arabic & English",f3p:"Bilingual projects, RTL done right",s_e:"SERVICES",s_t:"What I can do for you",s_p:"Everything you need to launch and look good doing it.",s1:"Websites",s1p:"Fast, responsive sites that explain your product and bring visitors in.",s2:"Tools & APIs",s2p:"Bots, dashboards and API integrations that automate the boring parts.",s3:"Designs",s3p:"Logos, banners and brand kits with a clear, memorable identity.",p_e:"PROCESS",p_t:"Simple, from idea to launch",p_p:"A short path with no surprises.",p1:"Brief",p1p:"You tell me what you need and who it's for.",p2:"Design",p2p:"I sketch the look and agree it with you.",p3:"Build",p3p:"I build it clean, fast and responsive.",p4:"Launch",p4p:"We go live, and I stay around for tweaks.",w_e:"WORK",w_t:"Projects I built",w_p:"Websites and Telegram bots I've developed.",s4:"Telegram bots",s4p:"Custom bots that handle requests, orders and services for you around the clock.",t_web:"Website",t_bot:"Telegram bot",t_store:"Store tools",t_cust:"Client project",pj1:"Game lookups, code redemption and a REST API for Free Fire, PUBG and more.",pj2:"Design your store's products from one place: edit product texts, prepare images and organise details fast.",pj3t:"Instagram services bot",pj3:"Built for a client: unbanning Instagram accounts, recovering disabled ones, handling restrictions and sending custom appeals.",b_site:"Open site",b_bot:"Open bot",w_d:"Guide and docs for FF API: game lookups, code redemption and a REST API for Free Fire, PUBG and more. Bilingual, with examples in Python, Node, PHP and cURL.",w_b:"View on GitHub",c_e:"CONTACT",c_t:"Let's build something together",c_p:"Have a project or an idea? Message me and I'll reply fast.",words:["websites","Telegram bots","services & tools","designs"],lb:"العربية"},
-ar:{n_about:"عني",n_serv:"خدماتي",n_work:"أعمالي",n_cont:"تواصل",hello:"مبرمج ومصمّم",iam:"أبني",talk:"لنتحدث",see:"شاهد أعمالي",a_e:"عني",a_t:"مبرمج ومصمّم وراء أعمال نظيفة وسريعة.",a_p:"أنا ريكانور. مبرمج خدمات وأدوات وبوتات تيليجرام، ومصمّم هويات. أصنع أشياء أنيقة وتعمل بإتقان، بالعربية والإنجليزية.",f1:"خدمات وبوتات",f1p:"بوتات تيليجرام وأدوات وAPI",f2:"تصميم أنيق",f2p:"شعارات لا تُنسى وواجهات مرتبة",f3:"عربي وإنجليزي",f3p:"مشاريع بلغتين ودعم RTL متقن",s_e:"الخدمات",s_t:"ماذا أقدّم لك",s_p:"كل ما تحتاجه لتنطلق وتظهر بأفضل شكل.",s1:"المواقع",s1p:"مواقع سريعة ومتجاوبة تشرح منتجك وتجذب الزوّار.",s2:"أدوات وAPI",s2p:"بوتات ولوحات تحكم وتكاملات API تؤتمت الأعمال المملة.",s3:"التصاميم",s3p:"شعارات وبانرات وهويات بصرية واضحة ومميزة.",p_e:"طريقة العمل",p_t:"بسيطة من الفكرة حتى الإطلاق",p_p:"طريق قصير بلا مفاجآت.",p1:"الفكرة",p1p:"تخبرني بما تحتاجه ولمن هو.",p2:"التصميم",p2p:"أرسم الشكل ونتفق عليه معاً.",p3:"البناء",p3p:"أبنيه نظيفاً وسريعاً ومتجاوباً.",p4:"الإطلاق",p4p:"ننطلق وأبقى معك لأي تعديل.",w_e:"الأعمال",w_t:"مشاريع طورتها",w_p:"مواقع وبوتات تيليجرام قمت بتطويرها.",s4:"بوتات تيليجرام",s4p:"بوتات مخصصة تتولى الطلبات والخدمات نيابةً عنك على مدار الساعة.",t_web:"موقع",t_bot:"بوت تيليجرام",t_store:"أدوات متاجر",t_cust:"مشروع لعميل",pj1:"استعلام عن الألعاب واستبدال الأكواد وREST API لفري فاير وPUBG وغيرها.",pj2:"صمّم منتجات متجرك من مكان واحد: عدّل نصوص المنتجات وجهّز الصور ورتّب التفاصيل بسرعة.",pj3t:"بوت خدمات إنستغرام",pj3:"طُوّر بطلب عميل: فك حظر حسابات إنستغرام، واسترجاع الحسابات المعطّلة، ومعالجة التقييدات، وتقديم اعتراضات مخصصة.",b_site:"افتح الموقع",b_bot:"افتح البوت",w_d:"دليل وتوثيق FF API: استعلام عن الألعاب واستبدال الأكواد وREST API لفري فاير وPUBG وغيرها. بلغتين مع أمثلة بايثون وNode وPHP وcURL.",w_b:"افتح على GitHub",c_e:"تواصل",c_t:"لنبنِ شيئاً معاً",c_p:"عندك مشروع أو فكرة؟ راسلني وأرد بسرعة.",words:["مواقع","بوتات تيليجرام","خدمات وأدوات","تصاميم"],lb:"English"}};
+document.documentElement.classList.add('js');
+const T={en:{n_about:"About",n_serv:"Services",n_work:"Work",n_cont:"Contact",hello:"Programmer & designer",iam:"I build",talk:"Let's talk",see:"See my work",a_k:"About",a_s:"I'm Recanor, a programmer who builds services, tools and Telegram bots, and a designer who gives them a face. Clean, fast and made to last, in Arabic and English.",f1:"Services & bots",f2:"Sharp design",f3:"Arabic & English",s_k:"Services",s_t:"What I can do for you",s_p:"Everything you need to launch and look good doing it.",s1:"Websites",s1p:"Fast, responsive sites that explain your product and bring visitors in.",s2:"Tools & APIs",s2p:"Bots, dashboards and API integrations that automate the boring parts.",s3:"Designs",s3p:"Logos, banners and brand kits with a clear, memorable identity.",s4:"Telegram bots",s4p:"Custom bots that handle requests, orders and services for you around the clock.",w_k:"Work",w_t:"Projects I built",w_p:"Websites and Telegram bots I've developed.",t_web:"Website",t_bot:"Telegram bot",t_store:"Store tools",t_cust:"Client project",pj1:"Game lookups, code redemption and a REST API for Free Fire, PUBG and more.",pj2:"Design your store's products from one place: edit product texts, prepare images and organise details fast.",pj3t:"Instagram services bot",pj3:"Built for a client: unbanning Instagram accounts, recovering disabled ones, handling restrictions and sending custom appeals.",b_site:"Open site",b_bot:"Open bot",c_k:"Contact",c_t:"Let's build something together",c_p:"Have a project or an idea? Message me and I'll reply fast.",m0:"Websites",m1:"Telegram bots",m2:"APIs & tools",m3:"Brand design",m4:"Automation",m5:"Logos",words:["websites","Telegram bots","services & tools","designs"],lb:"العربية"},
+ar:{n_about:"عني",n_serv:"خدماتي",n_work:"أعمالي",n_cont:"تواصل",hello:"مبرمج ومصمّم",iam:"أبني",talk:"لنتحدث",see:"شاهد أعمالي",a_k:"عني",a_s:"أنا ريكانور، مبرمج أبني الخدمات والأدوات وبوتات تيليجرام، ومصمّم أعطيها وجهاً. نظيفة وسريعة ومبنية لتدوم، بالعربية والإنجليزية.",f1:"خدمات وبوتات",f2:"تصميم أنيق",f3:"عربي وإنجليزي",s_k:"الخدمات",s_t:"ماذا أقدّم لك",s_p:"كل ما تحتاجه لتنطلق وتظهر بأفضل شكل.",s1:"المواقع",s1p:"مواقع سريعة ومتجاوبة تشرح منتجك وتجذب الزوّار.",s2:"أدوات وAPI",s2p:"بوتات ولوحات تحكم وتكاملات API تؤتمت الأعمال المملة.",s3:"التصاميم",s3p:"شعارات وبانرات وهويات بصرية واضحة ومميزة.",s4:"بوتات تيليجرام",s4p:"بوتات مخصصة تتولى الطلبات والخدمات نيابةً عنك على مدار الساعة.",w_k:"الأعمال",w_t:"مشاريع طورتها",w_p:"مواقع وبوتات تيليجرام قمت بتطويرها.",t_web:"موقع",t_bot:"بوت تيليجرام",t_store:"أدوات متاجر",t_cust:"مشروع لعميل",pj1:"استعلام عن الألعاب واستبدال الأكواد وREST API لفري فاير وPUBG وغيرها.",pj2:"صمّم منتجات متجرك من مكان واحد: عدّل نصوص المنتجات وجهّز الصور ورتّب التفاصيل بسرعة.",pj3t:"بوت خدمات إنستغرام",pj3:"طُوّر بطلب عميل: فك حظر حسابات إنستغرام، واسترجاع الحسابات المعطّلة، ومعالجة التقييدات، وتقديم اعتراضات مخصصة.",b_site:"افتح الموقع",b_bot:"افتح البوت",c_k:"تواصل",c_t:"لنبنِ شيئاً معاً",c_p:"عندك مشروع أو فكرة؟ راسلني وأرد بسرعة.",m0:"مواقع",m1:"بوتات تيليجرام",m2:"أدوات وAPI",m3:"هويات بصرية",m4:"أتمتة",m5:"شعارات",words:["مواقع","بوتات تيليجرام","خدمات وأدوات","تصاميم"],lb:"English"}};
 let L=new URLSearchParams(location.search).get('lang')=='ar'?'ar':'en',wi=0;const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function split(){const s=$('#st');s.innerHTML=s.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');words=[...s.querySelectorAll('.w')];prog()}
+let words=[];
 function apply(){document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);
- $('#ltxt').textContent=T[L].lb;$('#word').textContent=T[L].words[wi%T[L].words.length]}
-apply();$('#lang').onclick=()=>{L=L=='en'?'ar':'en';apply()};
-setInterval(()=>{wi++;$('#word').textContent=T[L].words[wi%T[L].words.length]},2200);
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=T[L][e.dataset.i];if(v!==undefined)e.textContent=v});
+ $('#ltxt').textContent=T[L].lb;$('#word').textContent=T[L].words[wi%T[L].words.length];split()}
+$('#lang').onclick=()=>{L=L=='en'?'ar':'en';apply()};
+setInterval(()=>{if(RM)return;const w=$('#word');w.classList.add('sw');setTimeout(()=>{wi++;w.textContent=T[L].words[wi%T[L].words.length];w.classList.remove('sw')},300)},2600);
 $('#y').textContent=new Date().getFullYear();
-const hero=document.querySelector('.hero');if('IntersectionObserver' in window){new IntersectionObserver(es=>hero.classList.toggle('off',!es[0].isIntersecting)).observe(hero)}
+function prog(){const s=$('#st');if(!s)return;const r=s.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*words.length*1.15);words.forEach((w,i)=>w.classList.toggle('on',i<n||RM))}
+const bar=$('#bar'),nav=$('#nav');
+function onS(){const h=document.documentElement;bar.style.transform='scaleX('+(scrollY/(h.scrollHeight-innerHeight||1))+')';nav.classList.toggle('s',scrollY>30);prog()}
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);
+apply();onS();
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+ const hero=$('.hero');new IntersectionObserver(es=>hero.classList.toggle('off',!es[0].isIntersecting)).observe(hero)}else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+if(!RM&&matchMedia('(hover:hover)').matches){
+ const hero=$('.hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+ const ct=$('.contact');ct.addEventListener('pointermove',e=>{const r=ct.getBoundingClientRect();ct.style.setProperty('--cx',(e.clientX-r.left)+'px');ct.style.setProperty('--cy',(e.clientY-r.top)+'px')});
+ document.querySelectorAll('.pj').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--px',x*100+'%');c.style.setProperty('--py',y*100+'%');c.style.transform='rotateY('+((x-.5)*8)+'deg) rotateX('+((.5-y)*8)+'deg) translateY(-6px)'});c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+}
 </script>
 </body></html>
