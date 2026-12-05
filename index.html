@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recanor · ريكانور — Websites, Tools &amp; Designs</title>
+<meta name="description" content="Recanor (ريكانور) — I build websites, tools and APIs, and design logos and brands. Portfolio and contact.">
+<meta name="theme-color" content="#E11D2E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Recanor · ريكانور">
+<meta property="og:description" content="Websites · Tools · Designs">
+<style>
+:root{--red:#E11D2E;--ink:#0b0709;--soft:#fff3f4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--ink);color:#fff;line-height:1.6;overflow-x:hidden}
+[dir=rtl] body{font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:fixed;inset:0 0 auto 0;z-index:10;backdrop-filter:blur(14px);background:rgba(11,7,9,.7);border-bottom:1px solid rgba(255,255,255,.07)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em}
+.brand .m{width:30px;height:28px}
+.links{display:flex;gap:26px;align-items:center;font-size:15px;color:#e8d4d7}
+.links a:hover{color:#fff}
+.lang{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:99px;padding:6px 16px;cursor:pointer;font:inherit;font-size:14px}
+.lang:hover{background:#fff;color:var(--red)}
+.hero{min-height:100vh;display:flex;align-items:center;background:var(--red);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-30deg,transparent 0 28px,rgba(0,0,0,.06) 28px 30px)}
+.hero:after{content:"";position:absolute;top:-10%;bottom:-10%;width:240px;left:-300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-20deg);animation:sweep 7s linear infinite}
+@keyframes sweep{to{left:120%}}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-top:90px;padding-bottom:60px}
+.tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 16px;font-size:14px;font-weight:700;letter-spacing:.08em}
+.tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-size:clamp(52px,9vw,112px);line-height:1;margin:22px 0 8px;font-weight:800;letter-spacing:.06em}
+.ar{font-size:30px;font-weight:700;margin-bottom:14px}
+.role{font-size:24px;font-weight:600;min-height:40px}
+.role b{font-weight:800;border-bottom:3px solid #fff}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:14px 28px;border-radius:14px;font-weight:700;border:2px solid #fff;transition:.2s}
+.btn.solid{background:#fff;color:var(--red)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.big{width:min(360px,80%);justify-self:center;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(0,0,0,.3))}
+@keyframes float{50%{transform:translateY(-14px)}}
+section{padding:96px 0}
+h2{font-size:34px;margin-bottom:10px;font-weight:800}
+h2:after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--red);margin-top:10px}
+.lead{color:#d9c2c6;max-width:720px;font-size:18px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#150b0f;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 18px 40px rgba(225,29,46,.2)}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--red);display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{color:#cdb6ba;font-size:15.5px}
+.proj{display:flex;gap:26px;align-items:center;background:linear-gradient(135deg,#1a0b10,#150b0f);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:34px;flex-wrap:wrap}
+.proj .t{flex:1;min-width:260px}
+.chip{display:inline-block;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 12px;font-size:13px;margin:10px 6px 0 0;color:#f0d9dc}
+[dir=rtl] .chip{margin:10px 0 0 6px}
+.contact{background:var(--red);text-align:center;position:relative;overflow:hidden}
+.contact h2:after{margin:10px auto 0;background:#fff}
+.contact .lead{color:#ffe3e6;margin-inline:auto}
+.contact .cta{justify-content:center}
+footer{padding:28px 0;text-align:center;color:#a88f93;font-size:14px;background:#080506}
+.rv{opacity:0;transform:translateY(30px);transition:.8s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .cta{justify-content:center}.big{order:-1;width:200px}.links a.h{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="brand" href="#top"><svg class="m" viewBox="0 0 217 203" aria-hidden="true"><path d="M60.50 0.25L5.38 105.38L5.88 106.25L31.00 106.25L31.88 107.62L0.00 201.88L132.88 69.38L132.38 68.62L70.12 68.62L69.12 67.38L69.00 55.75L69.88 55.12L145.62 55.12L149.38 55.88L153.12 57.75L156.88 61.12L158.88 64.12L160.50 68.88L160.75 73.50L158.62 80.00L93.88 157.12L208.75 202.25L208.50 201.00L165.00 141.00L165.25 139.75L205.62 94.25L209.50 88.12L213.50 79.00L215.50 71.75L216.62 63.38L216.62 55.88L215.75 48.75L213.88 41.38L211.75 35.75L208.50 29.38L204.75 23.75L197.62 15.88L188.62 9.00L178.25 3.88L167.25 0.88L157.62 0.00Z" fill="#E11D2E"/></svg>RECANOR</a>
+ <div class="links"><a class="h" href="#about" data-i="n_about">About</a><a class="h" href="#services" data-i="n_serv">Services</a><a class="h" href="#work" data-i="n_work">Work</a><a class="h" href="#contact" data-i="n_cont">Contact</a><button class="lang" id="lang">العربية</button></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <span class="tag"><i></i><span data-i="hello">HELLO WORLD</span></span>
+  <h1>RECANOR</h1>
+  <div class="ar">ريكانور</div>
+  <div class="role"><span data-i="iam">I'm into</span> <b id="word">websites</b></div>
+  <div class="cta"><a class="btn solid" href="#contact" data-i="talk">Let's talk</a><a class="btn" href="#work" data-i="see">See my work</a></div>
+ </div>
+ <svg class="big" viewBox="0 0 217 203" aria-hidden="true"><path d="M60.50 0.25L5.38 105.38L5.88 106.25L31.00 106.25L31.88 107.62L0.00 201.88L132.88 69.38L132.38 68.62L70.12 68.62L69.12 67.38L69.00 55.75L69.88 55.12L145.62 55.12L149.38 55.88L153.12 57.75L156.88 61.12L158.88 64.12L160.50 68.88L160.75 73.50L158.62 80.00L93.88 157.12L208.75 202.25L208.50 201.00L165.00 141.00L165.25 139.75L205.62 94.25L209.50 88.12L213.50 79.00L215.50 71.75L216.62 63.38L216.62 55.88L215.75 48.75L213.88 41.38L211.75 35.75L208.50 29.38L204.75 23.75L197.62 15.88L188.62 9.00L178.25 3.88L167.25 0.88L157.62 0.00Z" fill="#fff"/></svg>
+</div></header>
+
+<section id="about"><div class="wrap rv">
+ <h2 data-i="a_t">About me</h2>
+ <p class="lead" data-i="a_p">I'm Recanor — a developer and designer who turns ideas into clean websites, useful tools and memorable brands. I like things fast, simple and well made.</p>
+</div></section>
+
+<section id="services" style="background:#0f080b"><div class="wrap">
+ <h2 class="rv" data-i="s_t">What I do</h2>
+ <p class="lead rv" data-i="s_p">Everything you need to launch and look good doing it.</p>
+ <div class="grid">
+  <div class="card rv"><div class="ic">🌐</div><h3 data-i="s1">Websites</h3><p data-i="s1p">Fast, responsive sites that explain your product and bring visitors in.</p></div>
+  <div class="card rv"><div class="ic">⚙️</div><h3 data-i="s2">Tools &amp; APIs</h3><p data-i="s2p">Bots, dashboards and API integrations that automate the boring parts.</p></div>
+  <div class="card rv"><div class="ic">🎨</div><h3 data-i="s3">Designs</h3><p data-i="s3p">Logos, banners and brand kits with a clear, memorable identity.</p></div>
+ </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <h2 class="rv" data-i="w_t">Featured work</h2>
+ <p class="lead rv" data-i="w_p">A look at something I've built.</p>
+ <a class="proj rv" href="https://github.com/Recanor/ff-api-panel" target="_blank" rel="noopener">
+  <div class="t"><h3 style="font-size:26px">ff-api-panel</h3><p style="color:#cdb6ba;margin-top:6px" data-i="w_d">Guide and docs for FF API — game lookups, code redemption and a REST API for Free Fire, PUBG and more. Bilingual, with examples in Python, Node, PHP and cURL.</p>
+  <span class="chip">REST API</span><span class="chip">Free Fire</span><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">AR · EN</span></div>
+  <div class="btn solid" style="border-color:var(--red);background:var(--red);color:#fff" data-i="w_b">View on GitHub →</div>
+ </a>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap rv">
+ <h2 data-i="c_t">Let's build something</h2>
+ <p class="lead" data-i="c_p">Have a project or an idea? Message me — I reply fast.</p>
+ <div class="cta">
+  <a class="btn solid" href="https://wa.me/962791940357" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href="https://t.me/su9xv" target="_blank" rel="noopener">Telegram</a>
+  <a class="btn" href="https://github.com/Recanor" target="_blank" rel="noopener">GitHub</a>
+ </div>
+</div></section>
+<footer>© <span id="y"></span> Recanor · ريكانور</footer>
+
+<script>
+const T={en:{n_about:"About",n_serv:"Services",n_work:"Work",n_cont:"Contact",hello:"HELLO WORLD",iam:"I'm into",talk:"Let's talk",see:"See my work",a_t:"About me",a_p:"I'm Recanor — a developer and designer who turns ideas into clean websites, useful tools and memorable brands. I like things fast, simple and well made.",s_t:"What I do",s_p:"Everything you need to launch and look good doing it.",s1:"Websites",s1p:"Fast, responsive sites that explain your product and bring visitors in.",s2:"Tools & APIs",s2p:"Bots, dashboards and API integrations that automate the boring parts.",s3:"Designs",s3p:"Logos, banners and brand kits with a clear, memorable identity.",w_t:"Featured work",w_p:"A look at something I've built.",w_d:"Guide and docs for FF API — game lookups, code redemption and a REST API for Free Fire, PUBG and more. Bilingual, with examples in Python, Node, PHP and cURL.",w_b:"View on GitHub →",c_t:"Let's build something",c_p:"Have a project or an idea? Message me — I reply fast.",words:["websites","tools & APIs","designs"]},
+ar:{n_about:"عني",n_serv:"خدماتي",n_work:"أعمالي",n_cont:"تواصل",hello:"أهلاً بالعالم",iam:"شغلي في",talk:"لنتحدث",see:"شاهد أعمالي",a_t:"نبذة عني",a_p:"أنا ريكانور — مطوّر ومصمّم أحوّل الأفكار إلى مواقع نظيفة وأدوات مفيدة وهويات لا تُنسى. أحب الأشياء السريعة والبسيطة والمتقنة.",s_t:"ماذا أقدّم",s_p:"كل ما تحتاجه لتنطلق وتظهر بأفضل شكل.",s1:"المواقع",s1p:"مواقع سريعة ومتجاوبة تشرح منتجك وتجذب الزوّار.",s2:"أدوات وAPI",s2p:"بوتات ولوحات تحكم وتكاملات API تؤتمت الأعمال المملة.",s3:"التصاميم",s3p:"شعارات وبانرات وهويات بصرية واضحة ومميزة.",w_t:"من أعمالي",w_p:"نظرة على مشروع قمت ببنائه.",w_d:"دليل وتوثيق FF API — استعلام عن الألعاب واستبدال الأكواد وREST API لفري فاير وPUBG وغيرها. بلغتين مع أمثلة بايثون وNode وPHP وcURL.",w_b:"افتح على GitHub ←",c_t:"لنبنِ شيئاً معاً",c_p:"عندك مشروع أو فكرة؟ راسلني وأرد بسرعة.",words:["مواقع","أدوات وAPI","تصاميم"]}};
+let L='en',wi=0;const $=s=>document.querySelector(s);
+function apply(){document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);
+ $('#lang').textContent=L=='ar'?'English':'العربية';$('#word').textContent=T[L].words[wi%3]}
+$('#lang').onclick=()=>{L=L=='en'?'ar':'en';apply()};
+setInterval(()=>{wi++;$('#word').textContent=T[L].words[wi%3]},2200);
+$('#y').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body></html>
